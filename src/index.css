@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 * {
@@ -9,13 +10,23 @@
 html {
   scroll-behavior: smooth;
   background: #030711;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   min-width: 320px;
+  width: 100%;
+  overflow-x: hidden;
   background: #030711;
   color: white;
   font-family: 'Inter', sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 a {
@@ -26,12 +37,13 @@ a {
 button {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* ===== Navbar ===== */
 
 .navbar {
-  height: 80px;
+  min-height: 80px;
   padding: 0 7%;
   display: flex;
   align-items: center;
@@ -181,6 +193,7 @@ button {
   border: 1px solid rgba(0, 207, 255, 0.15);
   border-radius: 50%;
   box-shadow: 0 0 100px rgba(0, 150, 255, 0.08);
+  pointer-events: none;
 }
 
 /* ===== Garage ===== */
@@ -188,6 +201,7 @@ button {
 .garage {
   padding: 85px 7%;
   background: #060b15;
+  width: 100%;
 }
 
 .section-heading {
@@ -202,6 +216,7 @@ button {
 }
 
 .showcase {
+  width: 100%;
   height: 440px;
   background: radial-gradient(ellipse, #15243a, #050912 70%);
   border: 1px solid #172b40;
@@ -222,6 +237,8 @@ button {
 .driving-game {
   position: relative;
   padding: 90px 5%;
+  width: 100%;
+  min-width: 0;
   color: #f4f8ff;
   background:
     radial-gradient(ellipse at 15% 15%, rgba(0, 210, 255, 0.12), transparent 38%),
@@ -247,6 +264,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
   padding: 18px 22px;
   margin: 22px 0 12px;
@@ -260,6 +278,7 @@ button {
 .hud-speed {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -293,6 +312,7 @@ button {
   letter-spacing: 2px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  touch-action: manipulation;
 }
 
 .game-hud button:hover,
@@ -319,15 +339,24 @@ button {
   box-shadow:
     0 0 25px rgba(0, 190, 255, 0.16),
     0 0 70px rgba(255, 0, 130, 0.08);
+  isolation: isolate;
 }
 
-/* ----- Speedometer (bottom-left) ----- */
+.game-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* ----- Speedometer ----- */
 
 .speedo {
   position: absolute;
   left: 18px;
   bottom: 18px;
   width: clamp(150px, 20vw, 220px);
+  max-width: 35%;
   z-index: 5;
   pointer-events: none;
   filter: drop-shadow(0 0 14px rgba(0, 234, 255, 0.55));
@@ -438,6 +467,7 @@ button {
   cursor: pointer;
   box-shadow: 0 0 22px rgba(255, 30, 150, 0.4);
   z-index: 5;
+  touch-action: manipulation;
 }
 
 .game-horn small {
@@ -466,6 +496,7 @@ button {
   justify-content: center;
   align-items: center;
   gap: 15px;
+  padding: 20px;
   color: white;
   text-align: center;
   background: rgba(3, 5, 18, 0.86);
@@ -532,60 +563,373 @@ button {
   text-align: center;
 }
 
-/* ===== Responsive ===== */
+/* ===== Tablet ===== */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .hero-glow {
+    right: -12%;
+    opacity: 0.6;
+  }
+
+  .hero-stats {
+    gap: 30px;
+  }
+
+  .garage {
+    padding: 70px 5%;
+  }
+
+  .driving-game {
+    padding: 70px 4%;
+  }
+
+  .game-canvas {
+    height: 58vw;
+    min-height: 380px;
+  }
+}
+
+/* ===== Mobile ===== */
 
 @media (max-width: 700px) {
   .navbar {
-    padding: 0 5%;
+    min-height: 65px;
+    height: auto;
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 18px;
+    letter-spacing: 1.5px;
   }
 
   .nav-links {
     display: none;
   }
 
+  .system-status {
+    font-size: 8px;
+  }
+
   .hero {
-    padding: 90px 7% 55px;
+    min-height: auto;
+    padding: 75px 7% 45px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(39px, 12vw, 65px);
+    line-height: 1.1;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    padding: 14px 16px;
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
   .hero-stats {
-    gap: 25px;
+    gap: 22px;
+    margin-top: 45px;
+  }
+
+  .hero-stats strong {
+    font-size: 16px;
+  }
+
+  .hero-stats span {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .hero-index {
     display: none;
   }
 
-  .showcase {
-    height: 330px;
+  .hero-glow {
+    width: 230px;
+    height: 230px;
+    right: -100px;
+    top: 20%;
+    opacity: 0.5;
   }
-}
 
-@media (max-width: 650px) {
+  .garage {
+    padding: 55px 5%;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-heading p {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(24px, 7vw, 36px);
+  }
+
+  .showcase {
+    height: 300px;
+    border-radius: 9px;
+  }
+
+  .garage-caption {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+  }
+
   .driving-game {
     padding: 55px 4%;
   }
 
-  .game-canvas {
-    height: 480px;
-    min-height: 360px;
+  .driving-game .section-heading p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .driving-game .section-heading h2 {
+    font-size: clamp(28px, 8vw, 44px);
+    letter-spacing: -1px;
+  }
+
+  .game-hud {
+    gap: 12px;
+    padding: 13px;
+    margin-top: 18px;
+    border-radius: 9px;
+  }
+
+  .hud-speed {
+    gap: 5px;
+  }
+
+  .hud-speed strong {
+    font-size: 25px;
+  }
+
+  .hud-speed span {
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
   .hud-speed .hud-distance {
-    font-size: 11px;
+    font-size: 10px;
+  }
+
+  .game-hud button {
+    padding: 11px 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .game-canvas {
+    height: 65vh;
+    min-height: 350px;
+    max-height: 540px;
+    border-radius: 9px;
   }
 
   .speedo {
-    left: 10px;
-    bottom: 10px;
+    left: 8px;
+    bottom: 8px;
+    width: clamp(105px, 28vw, 155px);
+    max-width: 34%;
   }
 
   .game-horn {
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
+    padding: 11px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .game-horn small {
+    font-size: 8px;
+  }
+
+  .horn-flash {
+    right: 14px;
+    bottom: 80px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .game-overlay {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .game-overlay p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .game-overlay h2 {
+    font-size: clamp(32px, 10vw, 55px);
+  }
+
+  .game-overlay h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .game-overlay button {
+    padding: 12px 17px;
+    font-size: 10px;
+  }
+
+  .winner-overlay h3 {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .game-instructions {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    line-height: 1.8;
+    padding: 0 5px;
   }
 }
 
+/* ===== Small Phones ===== */
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 13px 4%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .system-status {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero {
+    padding: 60px 6% 35px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-stats {
+    gap: 17px;
+  }
+
+  .hero-stats strong {
+    font-size: 14px;
+  }
+
+  .showcase {
+    height: 260px;
+  }
+
+  .game-hud {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .hud-speed strong {
+    font-size: 21px;
+  }
+
+  .hud-speed .hud-distance {
+    font-size: 9px;
+  }
+
+  .game-hud button {
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .game-canvas {
+    height: 60vh;
+    min-height: 320px;
+  }
+
+  .speedo {
+    width: 105px;
+  }
+
+  .game-horn {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+}
+
+/* ===== Landscape Phones ===== */
+
+@media (max-height: 500px) and (max-width: 950px) {
+  .game-canvas {
+    height: 78vh;
+    min-height: 260px;
+    max-height: none;
+  }
+
+  .driving-game {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .speedo {
+    width: 115px;
+  }
+
+  .game-horn {
+    padding: 8px 14px;
+  }
+}
+
+/* ===== Reduced Motion ===== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .speed-lines {
     display: none;
   }
