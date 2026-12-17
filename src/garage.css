@@ -1,0 +1,618 @@
+
+/* =========================================
+   NEON RUSH — PREMIUM 3D GARAGE
+========================================= */
+
+.gx {
+  position: relative;
+  padding: 90px 4%;
+  color: #f4f8ff;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(255, 30, 130, 0.16), transparent 40%),
+    radial-gradient(ellipse at 10% 90%, rgba(0, 210, 255, 0.14), transparent 40%),
+    #050713;
+}
+
+.gx-head {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.gx-head p {
+  color: #00dfff;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gx-head h2 {
+  margin-top: 15px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 5vw, 64px);
+  letter-spacing: -1px;
+  text-shadow: 0 0 25px rgba(255, 61, 154, 0.4);
+}
+
+/* =========================================
+   BIGGER SHOWROOM
+========================================= */
+
+.gx-room {
+  --accent: #ff3d9a;
+  --accent2: #00eaff;
+
+  position: relative;
+  width: 100%;
+  height: 760px;
+  min-height: 700px;
+  overflow: hidden;
+
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+
+  background:
+    radial-gradient(
+      ellipse at 45% 62%,
+      #351477 0,
+      #180a42 48%,
+      #07051a 100%
+    );
+
+  box-shadow:
+    0 0 40px color-mix(in srgb, var(--accent) 25%, transparent),
+    inset 0 0 80px rgba(0, 234, 255, 0.05);
+}
+
+/* Neon rings */
+
+.gx-rings {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+
+  background: repeating-radial-gradient(
+    circle at 45% 55%,
+    transparent 0 70px,
+    color-mix(in srgb, var(--accent) 85%, transparent) 70px 73px
+  );
+
+  -webkit-mask-image: radial-gradient(
+    circle at 45% 55%,
+    #000 0,
+    #000 38%,
+    transparent 75%
+  );
+
+  mask-image: radial-gradient(
+    circle at 45% 55%,
+    #000 0,
+    #000 38%,
+    transparent 75%
+  );
+}
+
+/* 3D car display */
+
+.gx-canvas {
+  position: absolute;
+  inset: 0;
+  right: 410px;
+  cursor: grab;
+}
+
+.gx-canvas:active {
+  cursor: grabbing;
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.gx-top {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.gx-tag {
+  padding: 10px 28px 10px 16px;
+
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 3px;
+
+  background: var(--accent);
+  color: #090514;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
+.gx-credits {
+  padding: 10px 18px;
+
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+
+  color: #ffd86b;
+  background: rgba(8, 5, 28, 0.85);
+
+  border: 1px solid rgba(255, 216, 107, 0.45);
+  border-radius: 6px;
+}
+
+/* =========================================
+   CAR NAME
+========================================= */
+
+.gx-name {
+  position: absolute;
+  top: 100px;
+  left: 35px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gx-name small {
+  display: block;
+  color: var(--accent2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.gx-name h3 {
+  margin: 8px 0 0;
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 900;
+  line-height: 1;
+
+  text-shadow: 0 0 25px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.gx-name span {
+  color: color-mix(in srgb, var(--accent) 75%, white);
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.gx-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.gx-rating strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px;
+  color: var(--accent2);
+  text-shadow: 0 0 14px var(--accent2);
+}
+
+.gx-rating em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b9c9e6;
+}
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.gx-arrow {
+  position: absolute;
+  top: 52%;
+  z-index: 6;
+
+  width: 52px;
+  height: 68px;
+
+  margin-top: -34px;
+
+  border: 1px solid color-mix(in srgb, var(--accent2) 60%, transparent);
+  border-radius: 8px;
+
+  background: rgba(8, 5, 28, 0.8);
+  color: var(--accent2);
+
+  font-size: 36px;
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.gx-arrow:hover {
+  box-shadow: 0 0 25px var(--accent2);
+  transform: scale(1.06);
+}
+
+.gx-arrow.left {
+  left: 18px;
+}
+
+.gx-arrow.right {
+  right: 430px;
+}
+
+/* =========================================
+   UPGRADE PANEL
+========================================= */
+
+.gx-panel {
+  position: absolute;
+  top: 75px;
+  right: 22px;
+  bottom: 22px;
+
+  width: 370px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 20px;
+
+  background: rgba(8, 5, 28, 0.94);
+
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 14px;
+
+  backdrop-filter: blur(12px);
+
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.gx-panel h4 {
+  flex-shrink: 0;
+  margin: 0 0 6px;
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+
+  color: var(--accent2);
+}
+
+/* Stats */
+
+.gx-stat {
+  display: grid;
+
+  grid-template-columns: 1fr 55px;
+
+  grid-template-areas:
+    'label val'
+    'bar plus';
+
+  gap: 7px 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gx-label {
+  grid-area: label;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c9d8f2;
+}
+
+.gx-val {
+  grid-area: val;
+  text-align: right;
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+}
+
+.gx-bar {
+  grid-area: bar;
+
+  height: 9px;
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.gx-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--accent2),
+    var(--accent)
+  );
+
+  box-shadow: 0 0 10px var(--accent);
+  transition: width 0.35s ease;
+}
+
+.gx-plus {
+  grid-area: plus;
+
+  padding: 6px 0;
+
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 5px;
+
+  background: transparent;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+.gx-plus:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.gx-plus:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Messages */
+
+.gx-msg {
+  min-height: 16px;
+  margin: 3px 0;
+
+  color: #ff8ab5;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BUY / EQUIP / TEST DRIVE
+========================================= */
+
+.gx-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px;
+
+  margin-top: auto !important;
+  padding-top: 12px;
+
+  flex-shrink: 0;
+  width: 100%;
+
+  position: relative;
+  z-index: 20;
+}
+
+.gx-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 50px;
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  padding: 13px 10px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: linear-gradient(
+    100deg,
+    var(--accent2),
+    var(--accent)
+  );
+
+  color: #07051a;
+
+  text-align: center;
+  text-decoration: none;
+
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  position: relative;
+  z-index: 20;
+
+  transition: 0.25s;
+}
+
+.gx-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.gx-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Buy button */
+
+.gx-btn.buy-btn {
+  background: linear-gradient(100deg, #ff3d9a, #a879ff);
+  color: #ffffff;
+  border: 1px solid #ff8ac5;
+  box-shadow: 0 0 18px rgba(255, 61, 154, 0.25);
+}
+
+/* Equip button */
+
+.gx-btn.equip-btn {
+  background: linear-gradient(100deg, #00eaff, #45ffb1);
+  color: #061020;
+  border: 1px solid #8affef;
+}
+
+/* Test drive */
+
+.gx-btn.ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--accent2) 70%, transparent);
+}
+
+/* =========================================
+   CAR SELECTOR DOTS
+========================================= */
+
+.gx-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+
+  transform: translateX(-190px);
+
+  display: flex;
+  gap: 12px;
+
+  z-index: 6;
+}
+
+.gx-dots button {
+  width: 36px;
+  height: 6px;
+
+  border: 0;
+  border-radius: 3px;
+
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+.gx-dots button.on {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* =========================================
+   LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 861px) and (max-height: 850px) {
+  .gx-room {
+    height: 680px;
+    min-height: 680px;
+  }
+
+  .gx-panel {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .gx-stat {
+    gap: 4px 8px;
+  }
+
+  .gx-btn {
+    min-height: 43px;
+  }
+}
+
+/* =========================================
+   MOBILE / TABLET
+========================================= */
+
+@media (max-width: 860px) {
+  .gx {
+    padding: 55px 4%;
+  }
+
+  .gx-room {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gx-canvas {
+    position: relative;
+    inset: auto;
+    height: 420px;
+  }
+
+  .gx-rings {
+    height: 440px;
+    bottom: auto;
+  }
+
+  .gx-name {
+    top: 65px;
+    left: 18px;
+  }
+
+  .gx-arrow {
+    top: 210px;
+  }
+
+  .gx-arrow.right {
+    right: 14px;
+  }
+
+  .gx-panel {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+
+    width: auto;
+    margin: 12px;
+
+    overflow: visible;
+  }
+
+  .gx-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    padding: 10px 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gx-canvas {
+    height: 340px;
+  }
+
+  .gx-name h3 {
+    font-size: 36px;
+  }
+
+  .gx-panel {
+    padding: 14px;
+  }
+
+  .gx-credits {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}

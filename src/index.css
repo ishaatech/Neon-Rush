@@ -1,0 +1,596 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #030711;
+}
+
+body {
+  min-width: 320px;
+  background: #030711;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ===== Navbar ===== */
+
+.navbar {
+  height: 80px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #050a14;
+  border-bottom: 1px solid #172638;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #00cfff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.nav-links a:hover {
+  color: #00cfff;
+}
+
+.system-status {
+  color: #00d99a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  min-height: 680px;
+  padding: 110px 10% 55px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(0, 92, 160, 0.22), transparent 45%),
+    linear-gradient(110deg, #030711, #091426 65%, #030711);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.eyebrow,
+.section-heading p {
+  color: #00cfff;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(55px, 9vw, 105px);
+  line-height: 1.05;
+  margin: 25px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #00cfff;
+  text-shadow: 0 0 30px rgba(0, 207, 255, 0.35);
+}
+
+.hero-description {
+  color: #a8b7cb;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 16px 23px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.primary-btn {
+  background: #00cfff;
+  color: #020711;
+}
+
+.secondary-btn {
+  border: 1px solid #496078;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 55px;
+  margin-top: 75px;
+  flex-wrap: wrap;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hero-stats strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+}
+
+.hero-stats span {
+  color: #8398b1;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.hero-index {
+  position: absolute;
+  right: 8%;
+  bottom: 50px;
+  color: #8da4bc;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: 5%;
+  top: 15%;
+  border: 1px solid rgba(0, 207, 255, 0.15);
+  border-radius: 50%;
+  box-shadow: 0 0 100px rgba(0, 150, 255, 0.08);
+}
+
+/* ===== Garage ===== */
+
+.garage {
+  padding: 85px 7%;
+  background: #060b15;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(27px, 5vw, 45px);
+  margin-top: 15px;
+}
+
+.showcase {
+  height: 440px;
+  background: radial-gradient(ellipse, #15243a, #050912 70%);
+  border: 1px solid #172b40;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.garage-caption {
+  text-align: center;
+  color: #00cfff;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-top: 20px;
+}
+
+/* ===== NEON RUSH game ===== */
+
+.driving-game {
+  position: relative;
+  padding: 90px 5%;
+  color: #f4f8ff;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(0, 210, 255, 0.12), transparent 38%),
+    radial-gradient(ellipse at 85% 70%, rgba(255, 30, 130, 0.13), transparent 40%),
+    #050713;
+}
+
+.driving-game .section-heading p {
+  color: #00dfff;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.driving-game .section-heading h2 {
+  color: #fff;
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: -2px;
+  text-shadow: 0 0 25px rgba(0, 220, 255, 0.3);
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  margin: 22px 0 12px;
+  color: #00cfff;
+  background: linear-gradient(110deg, #101b32, #19132c);
+  border: 1px solid rgba(0, 220, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 180, 255, 0.1);
+}
+
+.hud-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hud-speed strong {
+  color: #00eaff;
+  font-size: 32px;
+  text-shadow: 0 0 15px #00bfff;
+}
+
+.hud-speed span {
+  color: #c9eaff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hud-speed .hud-distance {
+  margin-left: 0;
+  color: #ff66b5;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+}
+
+.game-hud button,
+.game-overlay button {
+  border: 0;
+  border-radius: 6px;
+  padding: 13px 24px;
+  color: #050713;
+  background: linear-gradient(100deg, #00eaff, #8b65ff);
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-hud button:hover,
+.game-overlay button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 220, 255, 0.45);
+}
+
+.game-hud button:disabled,
+.game-horn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-canvas {
+  position: relative;
+  width: 100%;
+  height: min(68vw, 620px);
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 220, 255, 0.45);
+  border-radius: 14px;
+  background: #050817;
+  box-shadow:
+    0 0 25px rgba(0, 190, 255, 0.16),
+    0 0 70px rgba(255, 0, 130, 0.08);
+}
+
+/* ----- Speedometer (bottom-left) ----- */
+
+.speedo {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: clamp(150px, 20vw, 220px);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(0, 234, 255, 0.55));
+}
+
+.speedo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.speedo-face {
+  fill: rgba(6, 10, 36, 0.72);
+  stroke: #ff3d9a;
+  stroke-width: 3;
+}
+
+.speedo-track,
+.speedo-arc,
+.speedo-red {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.speedo-track {
+  stroke: rgba(0, 234, 255, 0.14);
+}
+
+.speedo-arc {
+  stroke: #00eaff;
+  transition: stroke-dasharray 0.08s linear;
+}
+
+.speedo-red {
+  stroke: #ff2d55;
+  opacity: 0.85;
+}
+
+.speedo-tick {
+  stroke: #9fe9ff;
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.speedo text {
+  text-anchor: middle;
+  fill: #fff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.speedo-gear {
+  font-size: 34px;
+  font-weight: 800;
+  fill: #ff66b5;
+}
+
+.speedo-flags {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  fill: #9fe9ff;
+}
+
+.speedo-num {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.speedo-unit {
+  font-size: 9px;
+  fill: #9fe9ff;
+}
+
+/* ----- Speed streaks ----- */
+
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 55%,
+      rgba(150, 220, 255, 0.22) 0deg 0.6deg,
+      transparent 0.6deg 7deg
+    );
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent 38%, #000 90%);
+  mask-image: radial-gradient(ellipse at 50% 55%, transparent 38%, #000 90%);
+}
+
+/* ----- Horn ----- */
+
+.game-horn {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 24px;
+  color: #fff;
+  background: linear-gradient(135deg, #f72585, #7928ca);
+  border: 1px solid #ff8bc8;
+  border-radius: 8px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 30, 150, 0.4);
+  z-index: 5;
+}
+
+.game-horn small {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.horn-flash {
+  position: absolute;
+  right: 28px;
+  bottom: 95px;
+  color: #00eaff;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #00eaff;
+  z-index: 5;
+}
+
+/* ----- Overlays ----- */
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  text-align: center;
+  background: rgba(3, 5, 18, 0.86);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.game-overlay p {
+  color: #00eaff;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.game-overlay h2 {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 900;
+  text-shadow: 0 0 30px rgba(255, 35, 145, 0.6);
+}
+
+.game-overlay h3 {
+  color: #ff66b5;
+  letter-spacing: 3px;
+}
+
+.winner-overlay {
+  background:
+    radial-gradient(circle at center, rgba(255, 30, 150, 0.25), transparent 55%),
+    rgba(3, 5, 18, 0.94);
+}
+
+.winner-overlay h2 {
+  color: #fff;
+  text-shadow:
+    0 0 12px #00eaff,
+    0 0 28px #ff269b,
+    0 0 55px #ff269b;
+  animation: winnerGlow 1.5s ease-in-out infinite alternate;
+}
+
+.winner-overlay h3 {
+  color: #00eaff;
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+
+@keyframes winnerGlow {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(1.035);
+    filter: brightness(1.4);
+  }
+}
+
+.game-instructions {
+  margin-top: 18px;
+  color: #9bb2d2;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 90px 7% 55px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .hero-index {
+    display: none;
+  }
+
+  .showcase {
+    height: 330px;
+  }
+}
+
+@media (max-width: 650px) {
+  .driving-game {
+    padding: 55px 4%;
+  }
+
+  .game-canvas {
+    height: 480px;
+    min-height: 360px;
+  }
+
+  .hud-speed .hud-distance {
+    font-size: 11px;
+  }
+
+  .speedo {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .game-horn {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-lines {
+    display: none;
+  }
+
+  .winner-overlay h2 {
+    animation: none;
+  }
+}
